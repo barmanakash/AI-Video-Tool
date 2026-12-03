@@ -1,0 +1,41 @@
+# AI Video Agent configuration. Relative paths are resolved from this file's folder.
+# Override the location with the AI_VIDEO_CONFIG environment variable.
+
+ollama:
+  host: http://localhost:11434
+  model: qwen2.5:7b-instruct
+  temperature: 0.3
+  timeout_seconds: 300
+
+voice:
+  engine: kokoro
+  default_voice: af_heart
+  speed: 1.0
+
+render:
+  draft: { width: 1280, height: 720, fps: 24 }
+  final: { width: 1920, height: 1080, fps: 30 }
+
+hardware:
+  device: auto # auto | cpu | cuda
+
+whisper:
+  model: base # tiny | base | small | medium (bigger = slower, more accurate)
+
+ingest:
+  caption_languages: [en, en-US, en-GB]
+  cookies_from_browser: null # e.g. chrome | firefox | edge (needed for age-restricted videos)
+  max_duration_minutes: 240
+
+paths:
+  workspace: workspace
+  output: output
+  assets: assets
+  voices: voices
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
